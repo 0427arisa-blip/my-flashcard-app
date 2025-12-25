@@ -1,0 +1,42 @@
+/* Card.css */
+.card {
+  width: 250px;
+  height: 150px;
+  perspective: 1000px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+.card-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.6s; /* アニメーション時間を少し長くすると滑らか */
+  transform-style: preserve-3d; /* 3D効果を維持 */
+}
+
+/* カードがクリックされた時、中身を回転させる */
+.card.flipped .card-content {
+  transform: rotateY(180deg);
+  background-color: #f0f8ff;
+}
+
+/* 【重要】裏面の文字を、あらかじめさらに180度回しておくことで、
+   全体の回転と打ち消し合って正しく読めるようになります */
+.back {
+  transform: rotateY(180deg);
+  color: #007bff;
+  padding: 10px;
+  text-align: center;
+}
+
+.front {
+  color: #333;
+}
